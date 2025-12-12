@@ -1,0 +1,547 @@
+/* Target App - Stop searching. Start hitting the mark. */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bullseye-color: #d32f2f;
+    --inner-ring-color: #f57c00;
+    --outer-ring-color: #1976d2;
+    --bg-dark: #1a1a1a;
+    --bg-light: #f5f5f5;
+    --text-primary: #333;
+    --text-secondary: #666;
+    --accent: #d32f2f;
+    --border: #ddd;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: var(--text-primary);
+}
+
+.header {
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+    color: white;
+}
+
+.logo {
+    font-size: 4rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tagline {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-top: 0.5rem;
+    opacity: 0.95;
+}
+
+.main-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Anchor Selection Section */
+.anchor-section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.anchor-section h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.instructions {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+.selected-anchors {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.anchor-slot {
+    flex: 1;
+    min-width: 200px;
+    padding: 1.5rem;
+    border: 3px dashed var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.anchor-slot.optional {
+    border-style: dotted;
+    opacity: 0.7;
+}
+
+.anchor-slot.filled {
+    border-style: solid;
+    border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(211, 47, 47, 0.05) 0%, rgba(211, 47, 47, 0.1) 100%);
+}
+
+.anchor-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.anchor-placeholder {
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.anchor-slot.filled .anchor-placeholder {
+    color: var(--text-primary);
+    font-style: normal;
+    font-weight: 600;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.destination-card {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.destination-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    border-color: var(--accent);
+}
+
+.destination-card.selected {
+    border-color: var(--accent);
+    border-width: 3px;
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.2);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.destination-info {
+    padding: 1rem;
+}
+
+.destination-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+}
+
+.destination-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.destination-vibe {
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-style: italic;
+}
+
+/* Buttons */
+.primary-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 1rem 3rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 14px rgba(211, 47, 47, 0.4);
+    display: block;
+    margin: 0 auto;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background: #b71c1c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(211, 47, 47, 0.5);
+}
+
+.primary-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.secondary-btn {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+    background: white;
+    color: var(--accent);
+}
+
+/* Target Section */
+.target-section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    margin-top: 2rem;
+}
+
+.target-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.target-header h2 {
+    font-size: 2rem;
+    color: var(--text-primary);
+}
+
+.target-description {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    flex: 1;
+}
+
+#anchor-summary {
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.target-container {
+    position: relative;
+}
+
+/* SVG Target Styling */
+#target-svg {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    display: block;
+}
+
+.ring {
+    fill: none;
+    stroke-width: 2;
+    opacity: 0.3;
+}
+
+.ring-outer {
+    stroke: var(--outer-ring-color);
+    fill: rgba(25, 118, 210, 0.05);
+}
+
+.ring-inner {
+    stroke: var(--inner-ring-color);
+    fill: rgba(245, 124, 0, 0.05);
+}
+
+.ring-bullseye {
+    stroke: var(--bullseye-color);
+    fill: rgba(211, 47, 47, 0.1);
+}
+
+.ring-label {
+    font-weight: bold;
+    font-size: 16px;
+    letter-spacing: 2px;
+    fill: var(--text-primary);
+}
+
+.ring-description {
+    font-size: 12px;
+    fill: var(--text-secondary);
+    font-style: italic;
+}
+
+.ring-description-bullseye {
+    fill: white;
+}
+
+/* Recommendation Dots */
+.recommendation-dot {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.recommendation-dot:hover circle {
+    r: 18;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.recommendation-dot text {
+    font-size: 10px;
+    font-weight: bold;
+    fill: white;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+.recommendation-label {
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--text-primary);
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+/* Legend */
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+
+.bullseye-color {
+    background: var(--bullseye-color);
+}
+
+.inner-color {
+    background: var(--inner-ring-color);
+}
+
+.outer-color {
+    background: var(--outer-ring-color);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 2rem;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 2rem;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+    background: var(--bg-light);
+    color: var(--accent);
+}
+
+#modal-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.ring-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.ring-badge.bullseye {
+    background: var(--bullseye-color);
+    color: white;
+}
+
+.ring-badge.inner {
+    background: var(--inner-ring-color);
+    color: white;
+}
+
+.ring-badge.outer {
+    background: var(--outer-ring-color);
+    color: white;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+#modal-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.modal-text h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+}
+
+#modal-explanation {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.vibe-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.vibe-tag {
+    background: var(--bg-light);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .logo {
+        font-size: 2.5rem;
+    }
+
+    .tagline {
+        font-size: 1.1rem;
+    }
+
+    .anchor-section, .target-section {
+        padding: 1.5rem;
+    }
+
+    .selected-anchors {
+        flex-direction: column;
+    }
+
+    .destination-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .target-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .legend {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
